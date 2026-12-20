@@ -9,8 +9,15 @@
 <meta property="og:title" content="RivalRise Esports">
 <meta property="og:description" content="Independent esports tournaments and monthly free contests.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070a'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-size='26' font-weight='900' fill='%23e8c559' text-anchor='middle'%3ERR%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=2.1">
+<meta property="og:image" content="https://rivalrise-esports.pages.dev/banner.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rivalrise-esports.pages.dev/banner.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=2.2">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -25,7 +32,7 @@
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="#top" aria-label="RivalRise Esports home">
-        <span class="mark" aria-hidden="true">RR</span>
+        <img class="mark-img" src="logo-mark.png" alt="RivalRise Studios logo" width="38" height="38">
         <span><b>RIVALRISE</b><small>ESPORTS</small></span>
       </a>
       <nav>
@@ -64,6 +71,10 @@
         <div><b>02</b><span>Formats</span></div>
         <div><b>₹0</b><span>Entry fee</span></div>
       </div>
+    </section>
+
+    <section id="banner" class="banner-sec">
+      <img class="banner-img" src="banner.jpg" alt="RivalRise Esports — Free tournament monthly, BGMI, Free Fire MAX, ScarFall 2.0" width="1280" height="720" loading="lazy">
     </section>
 
     <section id="status">
@@ -152,13 +163,11 @@
       <div class="fl">
         <a href="#games">Games</a><a href="#tournaments">Tournaments</a><a href="#board">Leaderboard</a><a href="#sponsors">Sponsors</a>
       </div>
-      <div class="stamp">v2.1 · build 2026-12-20</div>
+      <div class="stamp">v2.2 · build 2026-12-20</div>
     </div>
   </footer>
 </main>
 
-<script src="app.js?v=2.1"></script>
-</body>
-</html>
+<script src="app.js?v=2.2"></script>
 </body>
 </html>
