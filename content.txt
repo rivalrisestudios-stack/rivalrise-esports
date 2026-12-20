@@ -1,0 +1,14 @@
+logo=https://i.ibb.co/LXz1QKmR/...
+banner=https://i.ibb.co/tpfpS28h/...
+ticker=Full launch 15 January 2027 · Registrations opening soon
+hero1=Compete
+hero2=Rise
+hero3=Conquer
+hero_sub=Independent esports tournaments...
+status_title=Registration opens soon
+feature=Free monthly tournaments|हर महीने मुफ्त टूर्नामेंट
+game=BG|BGMI|Solo · Duo · Squad — Battle Royale
+tournament=Registration soon|Monthly Free Contest — Season 01|Battle Royale...
+row=Slot open|0 pts
+sponsor=Slot 01
+footer=RIVALRISE STUDIOS
