@@ -1,14 +1,42 @@
-logo=https://i.ibb.co/LXz1QKmR/...
-banner=https://i.ibb.co/tpfpS28h/...
-ticker=Full launch 15 January 2027 · Registrations opening soon
+logo=https://i.ibb.co/LXz1QKmR/1797682754937.png
+banner=https://i.ibb.co/tpfpS28h/file-000000002cb88246a1cdea0feba66078.png
+
+ticker=Full launch 15 January 2027 · Registrations opening soon · BGMI · Free Fire MAX · ScarFall 2.0 · Watch Live on YouTube
 hero1=Compete
 hero2=Rise
 hero3=Conquer
-hero_sub=Independent esports tournaments...
+hero_sub=Independent esports tournaments, monthly free contests and a competitive gaming community. Built for players, streamed live.
 status_title=Registration opens soon
-feature=Free monthly tournaments|हर महीने मुफ्त टूर्नामेंट
+status_hi=रजिस्ट्रेशन जल्द शुरू होगा।
+status_text=The platform is being built right now. Tournaments, player profiles, teams, leaderboards and live streams will all be ready by 15 January 2027.
+status_text_hi=प्लेटफॉर्म अभी बन रहा है। टूर्नामेंट, प्लेयर प्रोफाइल, टीम, लीडरबोर्ड और लाइव स्ट्रीम — सब 15 जनवरी 2027 तक तैयार हो जाएगा।
+status_note=Website structure complete · Backend in progress
+status_note_hi=वेबसाइट का ढाँचा तैयार · बैकएंड पर काम चल रहा है
+
+feature=Free monthly tournaments|हर महीने मुफ्त टूर्नामेंट — बिना एंट्री फीस।
+feature=Battle Royale & TDM|बैटल रॉयल और TDM, दोनों फॉर्मेट।
+feature=Player profiles|अपनी प्रोफाइल, गेम ID और आँकड़े एक जगह।
+feature=Teams & squads|टीम बनाएँ, स्क्वाड रजिस्टर करें।
+feature=Leaderboards|रैंकिंग और टॉप 10 लीडरबोर्ड।
+feature=Watch live|लाइव मैच सीधे इस वेबसाइट पर देखें।
+feature=Achievement cards|टॉप 10 खिलाड़ियों के डिजिटल कार्ड।
+feature=BGMI · Free Fire MAX · ScarFall 2.0|तीनों गेम शुरू से, आगे और गेम जुड़ेंगे।
+
 game=BG|BGMI|Solo · Duo · Squad — Battle Royale
-tournament=Registration soon|Monthly Free Contest — Season 01|Battle Royale...
+game=FF|Free Fire MAX|Solo · Duo · Squad — Battle Royale
+game=SF|ScarFall 2.0|TDM · Team versus team
+game=+|More Games|New titles added from the admin panel
+
+tournament=Registration soon|Monthly Free Contest — Season 01|Battle Royale, squad format. Free entry, Top 10 gets a digital achievement card.
+tournament=Coming soon|Paid Challenge|Locked until the free contest system is running and legal requirements are reviewed.
+
+row=Slot open — first contest decides|0 pts
 row=Slot open|0 pts
+row=Slot open|0 pts
+
 sponsor=Slot 01
+sponsor=Slot 02
+sponsor=Slot 03
+sponsor=Slot 04
+
 footer=RIVALRISE STUDIOS
