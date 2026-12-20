@@ -9,15 +9,14 @@
 <meta property="og:title" content="RivalRise Esports">
 <meta property="og:description" content="Independent esports tournaments and monthly free contests.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://rivalrise-esports.pages.dev/banner.jpg">
+<meta property="og:image" content="https://i.ibb.co/tpfpS28h/file-000000002cb88246a1cdea0feba66078.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://rivalrise-esports.pages.dev/banner.jpg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=2.2">
+<meta name="twitter:image" content="https://i.ibb.co/tpfpS28h/file-000000002cb88246a1cdea0feba66078.png">
+<link rel="icon" href="https://i.ibb.co/LXz1QKmR/1797682754937.png">
+<link rel="apple-touch-icon" href="https://i.ibb.co/LXz1QKmR/1797682754937.png">
+<link rel="stylesheet" href="style.css?v=2.5">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -25,14 +24,14 @@
 
 <div class="ticker">
   <span class="dot" aria-hidden="true"></span>
-  <div class="scroll"><span class="tk">Full launch 15 January 2027 · Registrations opening soon &nbsp;•&nbsp; BGMI &nbsp;•&nbsp; Free Fire MAX &nbsp;•&nbsp; ScarFall 2.0 &nbsp;•&nbsp; Compete · Rise · Conquer &nbsp;•&nbsp; Watch Live on YouTube &nbsp;•&nbsp;</span><span class="tk" aria-hidden="true">Full launch 15 January 2027 · Registrations opening soon &nbsp;•&nbsp; BGMI &nbsp;•&nbsp; Free Fire MAX &nbsp;•&nbsp; ScarFall 2.0 &nbsp;•&nbsp; Compete · Rise · Conquer &nbsp;•&nbsp; Watch Live on YouTube &nbsp;•&nbsp;</span></div>
+  <div class="scroll"><span class="tk" id="ticker-1">Full launch 15 January 2027 · Registrations opening soon &nbsp;•&nbsp; BGMI &nbsp;•&nbsp; Free Fire MAX &nbsp;•&nbsp; ScarFall 2.0 &nbsp;•&nbsp; Compete · Rise · Conquer &nbsp;•&nbsp; Watch Live on YouTube &nbsp;•&nbsp;</span><span class="tk" id="ticker-2" aria-hidden="true">Full launch 15 January 2027 · Registrations opening soon &nbsp;•&nbsp; BGMI &nbsp;•&nbsp; Free Fire MAX &nbsp;•&nbsp; ScarFall 2.0 &nbsp;•&nbsp; Compete · Rise · Conquer &nbsp;•&nbsp; Watch Live on YouTube &nbsp;•&nbsp;</span></div>
 </div>
 
 <header>
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="#top" aria-label="RivalRise Esports home">
-        <img class="mark-img" src="logo-mark.png" alt="RivalRise Studios logo" width="38" height="38">
+        <img class="mark-img" id="site-logo" alt="RivalRise Studios logo" width="38" height="38">
         <span><b>RIVALRISE</b><small>ESPORTS</small></span>
       </a>
       <nav>
@@ -60,8 +59,8 @@
   <div class="wrap">
     <section class="hero">
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Season 01 · Building live</span>
-      <h1>Compete<br><em>Rise</em><br>Conquer</h1>
-      <p class="sub">Independent esports tournaments, monthly free contests and a competitive gaming community. Built for players, streamed live.</p>
+      <h1 id="hero-title">Compete<br><em>Rise</em><br>Conquer</h1>
+      <p class="sub" id="hero-sub">Independent esports tournaments, monthly free contests and a competitive gaming community. Built for players, streamed live.</p>
       <div class="cta">
         <a class="btn primary" href="#tournaments">Join the Arena</a>
         <a class="btn ghost" href="#watch">Watch Live</a>
@@ -73,8 +72,8 @@
       </div>
     </section>
 
-    <section id="banner" class="banner-sec">
-      <img class="banner-img" src="banner.jpg" alt="RivalRise Esports — Free tournament monthly, BGMI, Free Fire MAX, ScarFall 2.0" width="1280" height="720" loading="lazy">
+    <section id="banner" class="banner-sec" hidden>
+      <img class="banner-img" id="site-banner" alt="RivalRise Esports — tournaments, BGMI, Free Fire MAX, ScarFall 2.0" width="1280" height="720" loading="lazy">
     </section>
 
     <section id="status">
@@ -82,15 +81,15 @@
 
       <div class="card reveal status-card">
         <span class="tag live">In development · निर्माणाधीन</span>
-        <h3>Registration opens soon</h3>
-        <p class="hi">रजिस्ट्रेशन जल्द शुरू होगा।</p>
-        <p>The platform is being built right now. Tournaments, player profiles, teams, leaderboards and live streams will all be ready by <b>15 January 2027</b>.</p>
-        <p class="hi">प्लेटफॉर्म अभी बन रहा है। टूर्नामेंट, प्लेयर प्रोफाइल, टीम, लीडरबोर्ड और लाइव स्ट्रीम — सब <b>15 जनवरी 2027</b> तक तैयार हो जाएगा।</p>
+        <h3 id="status-title">Registration opens soon</h3>
+        <p class="hi" id="status-hi">रजिस्ट्रेशन जल्द शुरू होगा।</p>
+        <p id="status-text">The platform is being built right now. Tournaments, player profiles, teams, leaderboards and live streams will all be ready by <b>15 January 2027</b>.</p>
+        <p class="hi" id="status-text-hi">प्लेटफॉर्म अभी बन रहा है। टूर्नामेंट, प्लेयर प्रोफाइल, टीम, लीडरबोर्ड और लाइव स्ट्रीम — सब <b>15 जनवरी 2027</b> तक तैयार हो जाएगा।</p>
         <div class="progress" aria-hidden="true"><span></span></div>
-        <p class="tiny">Website structure complete · Backend in progress<br><span class="hi">वेबसाइट का ढाँचा तैयार · बैकएंड पर काम चल रहा है</span></p>
+        <p class="tiny" id="status-note">Website structure complete · Backend in progress<br><span class="hi" id="status-note-hi">वेबसाइट का ढाँचा तैयार · बैकएंड पर काम चल रहा है</span></p>
       </div>
 
-      <div class="grid g2 reveal" style="margin-top:10px">
+      <div class="grid g2 reveal" id="features" style="margin-top:10px">
         <div class="card"><h3>Free monthly tournaments</h3><p class="hi">हर महीने मुफ्त टूर्नामेंट — बिना एंट्री फीस।</p></div>
         <div class="card"><h3>Battle Royale &amp; TDM</h3><p class="hi">बैटल रॉयल और TDM, दोनों फॉर्मेट।</p></div>
         <div class="card"><h3>Player profiles</h3><p class="hi">अपनी प्रोफाइल, गेम ID और आँकड़े एक जगह।</p></div>
@@ -104,7 +103,7 @@
 
     <section id="games">
       <div class="head reveal"><h2>Games</h2><a href="#games">All games</a></div>
-      <div class="grid games reveal">
+      <div class="grid games reveal" id="games-grid">
         <div class="card"><span class="em">BG</span><div><h3>BGMI</h3><p>Solo · Duo · Squad — Battle Royale</p></div></div>
         <div class="card"><span class="em">FF</span><div><h3>Free Fire MAX</h3><p>Solo · Duo · Squad — Battle Royale</p></div></div>
         <div class="card"><span class="em">SF</span><div><h3>ScarFall 2.0</h3><p>TDM · Team versus team</p></div></div>
@@ -114,7 +113,7 @@
 
     <section id="tournaments">
       <div class="head reveal"><h2>Tournaments</h2><a href="#tournaments">Schedule</a></div>
-      <div class="grid g2 reveal">
+      <div class="grid g2 reveal" id="tournaments-grid">
         <div class="card">
           <span class="tag live">Registration soon</span>
           <h3>Monthly Free Contest — Season 01</h3>
@@ -130,7 +129,7 @@
 
     <section id="board">
       <div class="head reveal"><h2>Leaderboard</h2><a href="#board">Full table</a></div>
-      <div class="board reveal">
+      <div class="board reveal" id="board-rows">
         <div class="row"><span class="rk">01</span><span class="nm">Slot open — first contest decides</span><span class="pt">0 pts</span></div>
         <div class="row"><span class="rk">02</span><span class="nm">Slot open</span><span class="pt">0 pts</span></div>
         <div class="row"><span class="rk">03</span><span class="nm">Slot open</span><span class="pt">0 pts</span></div>
@@ -148,7 +147,7 @@
 
     <section id="sponsors">
       <div class="head reveal"><h2>Sponsors</h2><a href="#sponsors">Partner with us</a></div>
-      <div class="sponsors reveal">
+      <div class="sponsors reveal" id="sponsors-grid">
         <div class="slot"><b>Slot 01</b>Open</div>
         <div class="slot"><b>Slot 02</b>Open</div>
         <div class="slot"><b>Slot 03</b>Open</div>
@@ -159,15 +158,15 @@
 
   <footer>
     <div class="wrap">
-      <div class="fmark">RIVALRISE STUDIOS</div>
+      <div class="fmark" id="footer-name">RIVALRISE STUDIOS</div>
       <div class="fl">
         <a href="#games">Games</a><a href="#tournaments">Tournaments</a><a href="#board">Leaderboard</a><a href="#sponsors">Sponsors</a>
       </div>
-      <div class="stamp">v2.2 · build 2026-12-20</div>
+      <div class="stamp">v2.5 · build 2026-12-20</div>
     </div>
   </footer>
 </main>
 
-<script src="app.js?v=2.2"></script>
+<script src="app.js?v=2.5"></script>
 </body>
 </html>
