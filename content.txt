@@ -1,5 +1,5 @@
-logo=https://ibb.co/C3zwbmj0
-banner=https://ibb.co/JWPPSmyT
+logo=https://i.ibb.co/21yFvWzK/1797682754937.png
+banner=https://i.ibb.co/5XVVJGn3/file-000000002cb88246a1cdea0feba66078.png
 
 ticker=Full launch 15 January 2027 · Registrations opening soon · BGMI · Free Fire MAX · ScarFall 2.0 · Watch Live on YouTube
 hero1=Compete
