@@ -1,5 +1,5 @@
 # ============================================================
-#  RivalRise — CONTENT FILE  (v2.6)
+#  RivalRise — CONTENT FILE  (v2.7)
 #  Sirf yahan likhein. index.html ko haath nahi lagana.
 #  Niyam:  naam=value   |   '|' = naya khaana   |   '#' = note
 # ============================================================
@@ -7,8 +7,8 @@
 # ---------- 1. LOGO AUR BANNER ----------
 # File ka naam bilkul yahi hona chahiye: logo-mark.png
 # (beech me dot nahi — logo.mark.png galat hai)
-logo=https://rivalrise-esports.pages.dev/logo-mark.png
-banner=https://rivalrise-esports.pages.dev/banner.jpg
+logo=https://i.ibb.co/Tq8yRzHH/1797682754937.png 
+banner=https://i.ibb.co/xtxHMCMg/file-000000002cb88246a1cdea0feba66078.png
 
 # ---------- 2. UPAR CHALTI PATTI ----------
 ticker=Full launch 15 January 2027 · Registrations opening soon · BGMI · Free Fire MAX · ScarFall 2.0 · Watch Live on YouTube
