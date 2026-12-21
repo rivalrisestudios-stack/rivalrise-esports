@@ -1,6 +1,202 @@
 (function(){
   "use strict";
 
+  /* ==========================================================
+     CONTENT ENGINE — reads content.txt, never touches the code
+     ========================================================== */
+  var DEFAULTS={
+    logo:"https://i.ibb.co/LXz1QKmR/1797682754937.png",
+    banner:"https://i.ibb.co/tpfpS28h/file-000000002cb88246a1cdea0feba66078.png"
+  };
+
+  function esc(t){
+    return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function setText(id,val){
+    if(val===undefined||val===null||val==="") return;
+    var el=document.getElementById(id);
+    if(el) el.textContent=val;
+  }
+  function setHTML(id,val){
+    if(!val) return;
+    var el=document.getElementById(id);
+    if(el) el.innerHTML=val;
+  }
+
+  function applyMedia(M){
+    var lg=document.getElementById("site-logo");
+    if(lg){ if(M.logo){ lg.src=M.logo; lg.style.display=""; } else { lg.style.display="none"; } }
+    var bn=document.getElementById("site-banner"), sec=document.getElementById("banner");
+    if(bn&&sec){ if(M.banner){ bn.src=M.banner; sec.hidden=false; } else { sec.hidden=true; } }
+    var old=document.querySelectorAll("link[data-media]");
+    for(var i=0;i<old.length;i++){ old[i].parentNode.removeChild(old[i]); }
+    if(M.logo){
+      var rels=["icon","apple-touch-icon"];
+      for(var r=0;r<rels.length;r++){
+        var l=document.createElement("link");
+        l.rel=rels[r]; l.href=M.logo; l.setAttribute("data-media","1");
+        document.head.appendChild(l);
+      }
+    }
+  }
+
+  function renderContent(C){
+    /* media */
+    applyMedia({ logo:C.logo||DEFAULTS.logo, banner:(C.banner!==undefined?C.banner:DEFAULTS.banner) });
+
+    /* ticker */
+    if(C.ticker){
+      var t=esc(C.ticker)+" &nbsp;•&nbsp; ";
+      var t1=document.getElementById("ticker-1"), t2=document.getElementById("ticker-2");
+      if(t1) t1.innerHTML=t; if(t2) t2.innerHTML=t;
+    }
+
+    /* hero */
+    if(C.hero1||C.hero2||C.hero3){
+      var a=C.hero1||"Compete", b=C.hero2||"Rise", c=C.hero3||"Conquer";
+      setHTML("hero-title", esc(a)+"<br><em>"+esc(b)+"</em><br>"+esc(c));
+    }
+    setText("hero-sub", C.hero_sub);
+
+    /* coming soon block */
+    setText("status-title", C.status_title);
+    setText("status-hi", C.status_hi);
+    if(C.status_text){ setHTML("status-text", esc(C.status_text).replace(/15 January 2027/g,"<b>15 January 2027</b>")); }
+    setText("status-text-hi", C.status_text_hi);
+    if(C.status_note){
+      var nh=document.getElementById("status-note-hi");
+      var keep=nh?nh.outerHTML:"";
+      setHTML("status-note", esc(C.status_note)+(keep?"<br>"+keep:""));
+    }
+    setText("status-note-hi", C.status_note_hi);
+
+    /* features */
+    if(C.feature && C.feature.length){
+      var f=document.getElementById("features"), h="";
+      for(var i=0;i<C.feature.length;i++){
+        var p=C.feature[i];
+        h+='<div class="card"><h3>'+esc(p[0]||"")+'</h3><p class="hi">'+esc(p[1]||"")+'</p></div>';
+      }
+      if(f) f.innerHTML=h;
+    }
+
+    /* games */
+    if(C.game && C.game.length){
+      var g=document.getElementById("games-grid"), gh="";
+      for(var k=0;k<C.game.length;k++){
+        var q=C.game[k];
+        gh+='<div class="card"><span class="em">'+esc(q[0]||"")+'</span><div><h3>'+esc(q[1]||"")+'</h3><p>'+esc(q[2]||"")+'</p></div></div>';
+      }
+      if(g) g.innerHTML=gh;
+    }
+
+    /* tournaments */
+    if(C.tournament && C.tournament.length){
+      var tg=document.getElementById("tournaments-grid"), th="";
+      for(var m=0;m<C.tournament.length;m++){
+        var r=C.tournament[m];
+        var tag=(r[0]||"").trim();
+        var cls=/live|soon|open/i.test(tag)?' class="tag live"':' class="tag"';
+        th+='<div class="card"><span'+cls+'>'+esc(tag)+'</span><h3>'+esc(r[1]||"")+'</h3><p>'+esc(r[2]||"")+'</p></div>';
+      }
+      if(tg) tg.innerHTML=th;
+    }
+
+    /* leaderboard */
+    if(C.row && C.row.length){
+      var bd=document.getElementById("board-rows"), bh="";
+      for(var n=0;n<C.row.length;n++){
+        var s=C.row[n], rk=("0"+(n+1)).slice(-2);
+        bh+='<div class="row"><span class="rk">'+rk+'</span><span class="nm">'+esc(s[0]||"")+'</span><span class="pt">'+esc(s[1]||"")+'</span></div>';
+      }
+      if(bd) bd.innerHTML=bh;
+    }
+
+    /* sponsors */
+    if(C.sponsor && C.sponsor.length){
+      var sp=document.getElementById("sponsors-grid"), sh="";
+      for(var z=0;z<C.sponsor.length;z++){
+        sh+='<div class="slot"><b>'+esc(C.sponsor[z][0]||"")+'</b>Open</div>';
+      }
+      if(sp) sp.innerHTML=sh;
+    }
+
+    /* footer */
+    setText("footer-name", C.footer);
+
+    /* ---------- tournaments page ---------- */
+    setText("t-title", C.t_hero_title);
+    setText("t-sub", C.t_hero_sub);
+
+    if(C.tourney && C.tourney.length){
+      var tl=document.getElementById("t-list"), tH="";
+      for(var a1=0;a1<C.tourney.length;a1++){
+        var tr=C.tourney[a1], tg=(tr[0]||"").trim();
+        var tc=/live|soon|open/i.test(tg)?' class="tag live"':' class="tag"';
+        tH+='<div class="card"><span'+tc+'>'+esc(tg)+'</span><h3>'+esc(tr[1]||"")+'</h3><p>'+esc(tr[2]||"")+'</p>'+(tr[3]?'<p class="hi">'+esc(tr[3])+'</p>':'')+'</div>';
+      }
+      if(tl) tl.innerHTML=tH;
+    }
+
+    if(C.rule && C.rule.length){
+      var rl=document.getElementById("t-rules"), rH="";
+      for(var a2=0;a2<C.rule.length;a2++){
+        rH+='<div class="row"><span class="rk">'+("0"+(a2+1)).slice(-2)+'</span><span class="nm">'+esc(C.rule[a2][0]||"")+'</span><span class="pt">Rule</span></div>';
+      }
+      if(rl) rl.innerHTML=rH;
+    }
+
+    setText("reg-title", C.reg_title);
+    setText("reg-hi", C.reg_hi);
+    setText("reg-text", C.reg_text);
+    setText("reg-text-hi", C.reg_text_hi);
+
+    var rbtn=document.getElementById("t-register");
+    if(rbtn && C.register_url!==undefined){
+      if(C.register_url){
+        rbtn.href=C.register_url;
+        rbtn.textContent=C.register_label||"Register now";
+      }else{
+        rbtn.href="#register";
+        rbtn.textContent=C.register_label||"Registration opens soon";
+      }
+    }
+  }
+
+  /* start with built-in defaults so nothing is ever empty */
+  applyMedia(DEFAULTS);
+
+  var LIST_KEYS={feature:1,game:1,tournament:1,row:1,sponsor:1,tourney:1,rule:1};
+
+  if(window.fetch){
+    fetch("content.txt?t="+Date.now(),{cache:"no-store"})
+      .then(function(r){ return r.ok?r.text():""; })
+      .then(function(txt){
+        if(!txt) return;
+        var C={}, lines=txt.split(/\r?\n/), used=false;
+        for(var i=0;i<lines.length;i++){
+          var line=lines[i].replace(/^\uFEFF/,"").trim();
+          if(!line||line.charAt(0)==="#") continue;
+          var eq=line.indexOf("=");
+          if(eq<0) continue;
+          var key=line.slice(0,eq).trim().toLowerCase();
+          var val=line.slice(eq+1).trim();
+          if(!key) continue;
+          if(LIST_KEYS[key]){
+            var parts=val.split("|");
+            for(var p=0;p<parts.length;p++) parts[p]=parts[p].trim();
+            if(!C[key]) C[key]=[];
+            C[key].push(parts);
+          }else{
+            C[key]=val;
+          }
+          used=true;
+        }
+        if(used) renderContent(C);
+      })
+      .catch(function(){ /* keep defaults */ });
+  }
+
   /* ---------- mobile menu ---------- */
   var burger=document.getElementById("burger"), menu=document.getElementById("menu");
   if(burger&&menu){
