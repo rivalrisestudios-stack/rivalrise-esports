@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://i.ibb.co/tpfpS28h/file-000000002cb88246a1cdea0feba66078.png">
 <link rel="icon" href="https://i.ibb.co/LXz1QKmR/1797682754937.png">
 <link rel="apple-touch-icon" href="https://i.ibb.co/LXz1QKmR/1797682754937.png">
-<link rel="stylesheet" href="style.css?v=2.6">
+<link rel="stylesheet" href="style.css?v=2.8">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -32,6 +32,7 @@
     <div class="bar">
       <a class="brand" href="#top" aria-label="RivalRise Esports home">
         <img class="mark-img" id="site-logo" alt="RivalRise Studios logo" width="38" height="38">
+        <span id="logo-fallback" aria-hidden="true" style="display:none;width:38px;height:38px;border:1.5px solid rgba(232,197,89,.6);border-radius:9px 9px 46% 46%;place-items:center;font-family:'Arial Black',Arial,sans-serif;font-size:13px;color:#e8c559">RR</span>
         <span><b>RIVALRISE</b><small>ESPORTS</small></span>
       </a>
       <nav>
@@ -162,11 +163,12 @@
       <div class="fl">
         <a href="#games">Games</a><a href="tournaments.html">Tournaments</a><a href="#board">Leaderboard</a><a href="#sponsors">Sponsors</a>
       </div>
-      <div class="stamp">v2.7 · build 2026-12-21</div>
+      <div class="tiny" id="last-updated" style="display:none;margin-bottom:6px"></div>
+      <div class="stamp">v2.8 · build 2026-12-22</div>
     </div>
   </footer>
 </main>
 
-<script src="app.js?v=2.7"></script>
+<script src="app.js?v=2.8"></script>
 </body>
 </html>
