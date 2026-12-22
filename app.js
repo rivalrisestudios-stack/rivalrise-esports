@@ -25,9 +25,25 @@
 
   function applyMedia(M){
     var lg=document.getElementById("site-logo");
-    if(lg){ if(M.logo){ lg.src=M.logo; lg.style.display=""; } else { lg.style.display="none"; } }
+    if(lg){
+      lg.onerror=function(){
+        lg.style.display="none";
+        var f=document.getElementById("logo-fallback");
+        if(f) f.style.display="grid";
+      };
+      lg.onload=function(){
+        lg.style.display="";
+        var f=document.getElementById("logo-fallback");
+        if(f) f.style.display="none";
+      };
+      if(M.logo){ lg.style.display=""; lg.src=M.logo; }
+      else { lg.style.display="none"; }
+    }
     var bn=document.getElementById("site-banner"), sec=document.getElementById("banner");
-    if(bn&&sec){ if(M.banner){ bn.src=M.banner; sec.hidden=false; } else { sec.hidden=true; } }
+    if(bn&&sec){
+      bn.onerror=function(){ sec.hidden=true; };
+      if(M.banner){ sec.hidden=false; bn.src=M.banner; } else { sec.hidden=true; }
+    }
     var old=document.querySelectorAll("link[data-media]");
     for(var i=0;i<old.length;i++){ old[i].parentNode.removeChild(old[i]); }
     if(M.logo){
@@ -123,6 +139,10 @@
 
     /* footer */
     setText("footer-name", C.footer);
+    if(C.updated){
+      var lu=document.getElementById("last-updated");
+      if(lu){ lu.textContent="Last updated: "+C.updated; lu.style.display="block"; }
+    }
 
     /* ---------- tournaments page ---------- */
     setText("t-title", C.t_hero_title);
