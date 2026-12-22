@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin — RivalRise Esports</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="https://i.ibb.co/Tq8yRzHH/1797682754937.png">
+<link rel="stylesheet" href="/style.css?v=3.0">
+<style>
+  .adm label{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#9b958a;margin:14px 0 6px}
+  .adm input,.adm select{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f4f1e8;font-size:14px}
+  .adm input:focus,.adm select:focus{outline:none;border-color:rgba(232,197,89,.6)}
+  .adm .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .adm .out{margin-top:14px;font-size:12.5px;color:#cdc7ba;word-break:break-word;white-space:pre-wrap}
+  .adm .ok{color:#8ee08e}.adm .bad{color:#ff8a8a}
+  .adm .list{margin-top:18px}
+  .adm .item{border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13px}
+  .adm .item b{color:#e8c559}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/" aria-label="RivalRise Esports home">
+        <img class="mark-img" id="site-logo" alt="RivalRise Studios logo" width="38" height="38">
+        <span id="logo-fallback" aria-hidden="true" style="display:none;width:38px;height:38px;border:1.5px solid rgba(232,197,89,.6);border-radius:9px 9px 46% 46%;place-items:center;font-family:'Arial Black',Arial,sans-serif;font-size:13px;color:#e8c559">RR</span>
+        <span><b>RIVALRISE</b><small>ADMIN</small></span>
+      </a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/tournaments.html">Tournaments</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap adm">
+    <section class="hero" style="padding-bottom:10px">
+      <span class="eyebrow">Admin panel</span>
+      <h1 style="font-size:clamp(24px,7vw,40px)">Add tournament</h1>
+      <p class="sub">Fill the form and press Publish. The site updates itself.</p>
+      <p class="hi">फॉर्म भरें और Publish दबाएँ — साइट पर अपने आप आ जाएगा।</p>
+    </section>
+
+    <section>
+      <div class="card reveal">
+        <label for="key">Admin key</label>
+        <input id="key" type="password" placeholder="ADMIN_KEY" autocomplete="current-password">
+
+        <label for="title">Tournament name</label>
+        <input id="title" type="text" placeholder="Monthly Free Contest — Season 01">
+
+        <div class="row2">
+          <div>
+            <label for="game">Game</label>
+            <select id="game">
+              <option>BGMI</option>
+              <option>Free Fire MAX</option>
+              <option>ScarFall 2.0</option>
+            </select>
+          </div>
+          <div>
+            <label for="format">Format</label>
+            <select id="format">
+              <option>BR</option>
+              <option>TDM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label for="mode">Mode</label>
+            <select id="mode">
+              <option>Squad</option>
+              <option>Duo</option>
+              <option>Solo</option>
+              <option>4v4</option>
+            </select>
+          </div>
+          <div>
+            <label for="slots">Slots</label>
+            <input id="slots" type="number" value="100" min="2" max="1000">
+          </div>
+        </div>
+
+        <label for="starts">Start date &amp; time</label>
+        <input id="starts" type="datetime-local">
+
+        <label for="status">Status</label>
+        <select id="status">
+          <option value="upcoming">Upcoming</option>
+          <option value="live">Live</option>
+          <option value="completed">Completed</option>
+        </select>
+
+        <div class="cta" style="margin-top:18px">
+          <button class="btn primary" id="publish" type="button">Publish</button>
+          <button class="btn ghost" id="reload" type="button">Refresh list</button>
+        </div>
+
+        <div class="out" id="out"></div>
+      </div>
+
+      <div class="list reveal" id="list"></div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="fmark">RIVALRISE STUDIOS</div>
+      <div class="stamp">v3.0 · build 2026-12-23</div>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var API = "";
+  var $ = function(id){ return document.getElementById(id); };
+
+  function out(msg, ok){
+    var o=$("out");
+    o.textContent=msg;
+    o.className="out "+(ok?"ok":"bad");
+  }
+
+  fetch("/content.txt?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){ return r.ok?r.text():""; })
+    .then(function(txt){
+      var m=/(^|\n)\s*api_base\s*=\s*(\S+)/.exec(txt||"");
+      if(m) API=m[2].trim().replace(/\/$/,"");
+      var k=sessionStorage.getItem("rr_admin_key");
+      if(k) $("key").value=k;
+      loadList();
+    })
+    .catch(function(){ loadList(); });
+
+  function loadList(){
+    if(!API){ $("list").textContent="api_base not found in content.txt"; return; }
+    fetch(API+"/api/tournaments",{cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var h="";
+        (d.items||[]).forEach(function(t){
+          h+='<div class="item"><b>'+t.id+'</b> · '+t.game+' · '+t.title+
+             ' <span style="color:#8d8578">('+t.format+' '+t.mode+', '+t.status+', '+t.slots+' slots)</span></div>';
+        });
+        $("list").innerHTML=h || '<div class="item">No tournaments yet.</div>';
+      })
+      .catch(function(){ $("list").textContent="Could not load list."; });
+  }
+
+  $("reload").addEventListener("click",loadList);
+
+  $("publish").addEventListener("click",function(){
+    var key=$("key").value.trim();
+    var title=$("title").value.trim();
+    if(!key){ out("Admin key is required.",false); return; }
+    if(!title){ out("Tournament name is required.",false); return; }
+    if(!API){ out("api_base not found in content.txt",false); return; }
+
+    sessionStorage.setItem("rr_admin_key",key);
+
+    var p=[
+      "key="+encodeURIComponent(key),
+      "title="+encodeURIComponent(title),
+      "game="+encodeURIComponent($("game").value),
+      "format="+encodeURIComponent($("format").value),
+      "mode="+encodeURIComponent($("mode").value),
+      "slots="+encodeURIComponent($("slots").value),
+      "status="+encodeURIComponent($("status").value),
+      "starts="+encodeURIComponent($("starts").value)
+    ].join("&");
+
+    out("Publishing…",true);
+
+    fetch(API+"/api/admin/add?"+p,{cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d && d.ok){ out("Added: "+d.added,true); $("title").value=""; loadList(); }
+        else { out("Error: "+JSON.stringify(d),false); }
+      })
+      .catch(function(e){ out("Network error: "+e,false); });
+  });
+})();
+</script>
+</body>
+</html>
