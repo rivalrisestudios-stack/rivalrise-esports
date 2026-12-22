@@ -105,3 +105,4 @@ rule=The organiser's decision on results is final.
 # faq=Kab hai pehla contest?|5 January 2027
 # faq=Entry fee kitni hai?|Free contest me kuch nahi.
 updated=22 December 2026
+api_base=https://rivalrise-api.rivalrisestudios.workers.dev
