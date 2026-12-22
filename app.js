@@ -1,12 +1,11 @@
 (function(){
   "use strict";
-  /* ==========================================================
-     CONTENT ENGINE — reads content.txt, never touches the code
-     ========================================================== */
+
   var DEFAULTS={
     logo:"https://i.ibb.co/LXz1QKmR/1797682754937.png",
     banner:"https://i.ibb.co/tpfpS28h/file-000000002cb88246a1cdea0feba66078.png"
   };
+
   function esc(t){
     return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   }
@@ -20,6 +19,7 @@
     var el=document.getElementById(id);
     if(el) el.innerHTML=val;
   }
+
   function applyMedia(M){
     var lg=document.getElementById("site-logo");
     if(lg){
@@ -52,25 +52,25 @@
       }
     }
   }
+
   function renderContent(C){
-    /* media */
     applyMedia({ logo:C.logo||DEFAULTS.logo, banner:(C.banner!==undefined?C.banner:DEFAULTS.banner) });
-    /* ticker */
+
     if(C.ticker){
       var t=esc(C.ticker)+" &nbsp;•&nbsp; ";
       var t1=document.getElementById("ticker-1"), t2=document.getElementById("ticker-2");
       if(t1) t1.innerHTML=t; if(t2) t2.innerHTML=t;
     }
-    /* hero */
+
     if(C.hero1||C.hero2||C.hero3){
       var a=C.hero1||"Compete", b=C.hero2||"Rise", c=C.hero3||"Conquer";
-      setHTML("hero-title", esc(a)+"<br><em<"+esc(b)+"</em<><br>"+esc(c));
+      setHTML("hero-title", esc(a)+"<br><em>"+esc(b)+"</em><br>"+esc(c));
     }
     setText("hero-sub", C.hero_sub);
-    /* coming soon block */
+
     setText("status-title", C.status_title);
     setText("status-hi", C.status_hi);
-    if(C.status_text){ setHTML("status-text", esc(C.status_text).replace(/15 January 2027/g,"<b<>15 January 2027</b<>")); }
+    if(C.status_text){ setHTML("status-text", esc(C.status_text).replace(/15 January 2027/g,"<b>15 January 2027</b>")); }
     setText("status-text-hi", C.status_text_hi);
     if(C.status_note){
       var nh=document.getElementById("status-note-hi");
@@ -78,36 +78,36 @@
       setHTML("status-note", esc(C.status_note)+(keep?"<br>"+keep:""));
     }
     setText("status-note-hi", C.status_note_hi);
-    /* features */
+
     if(C.feature && C.feature.length){
       var f=document.getElementById("features"), h="";
       for(var i=0;i<C.feature.length;i++){
         var p=C.feature[i];
-        h+='<div class="card"><h3<>'+esc(p[0]||"")+'</h3<><p class="hi">'+esc(p[1]||"")+'</p<></div>';
+        h+='<div class="card"><h3>'+esc(p[0]||"")+'</h3><p class="hi">'+esc(p[1]||"")+'</p></div>';
       }
       if(f) f.innerHTML=h;
     }
-    /* games */
+
     if(C.game && C.game.length){
       var g=document.getElementById("games-grid"), gh="";
       for(var k=0;k<C.game.length;k++){
         var q=C.game[k];
-        gh+='<div class="card"><span class="em">'+esc(q[0]||"")+'</span><div><h3<>'+esc(q[1]||"")+'</h3<>><p<>'+esc(q[2]||"")+'</p<></div></div>';
+        gh+='<div class="card"><span class="em">'+esc(q[0]||"")+'</span><div><h3>'+esc(q[1]||"")+'</h3><p>'+esc(q[2]||"")+'</p></div></div>';
       }
       if(g) g.innerHTML=gh;
     }
-    /* tournaments */
+
     if(C.tournament && C.tournament.length){
       var tg=document.getElementById("tournaments-grid"), th="";
       for(var m=0;m<C.tournament.length;m++){
         var r=C.tournament[m];
         var tag=(r[0]||"").trim();
         var cls=/live|soon|open/i.test(tag)?' class="tag live"':' class="tag"';
-        th+='<div class="card"><span'+cls+'>'+esc(tag)+'</span><h3<>'+esc(r[1]||"")+'</h3<>><p<>'+esc(r[2]||"")+'</p<></div>';
+        th+='<div class="card"><span'+cls+'>'+esc(tag)+'</span><h3>'+esc(r[1]||"")+'</h3><p>'+esc(r[2]||"")+'</p></div>';
       }
       if(tg) tg.innerHTML=th;
     }
-    /* leaderboard */
+
     if(C.row && C.row.length){
       var bd=document.getElementById("board-rows"), bh="";
       for(var n=0;n<C.row.length;n++){
@@ -116,32 +116,34 @@
       }
       if(bd) bd.innerHTML=bh;
     }
-    /* sponsors */
+
     if(C.sponsor && C.sponsor.length){
       var sp=document.getElementById("sponsors-grid"), sh="";
       for(var z=0;z<C.sponsor.length;z++){
-        sh+='<div class="slot"><b<>'+esc(C.sponsor[z][0]||"")+'</b<>Open</div>';
+        sh+='<div class="slot"><b>'+esc(C.sponsor[z][0]||"")+'</b>Open</div>';
       }
       if(sp) sp.innerHTML=sh;
     }
-    /* footer */
+
     setText("footer-name", C.footer);
     if(C.updated){
       var lu=document.getElementById("last-updated");
       if(lu){ lu.textContent="Last updated: "+C.updated; lu.style.display="block"; }
     }
-    /* ---------- tournaments page ---------- */
+
     setText("t-title", C.t_hero_title);
     setText("t-sub", C.t_hero_sub);
+
     if(C.tourney && C.tourney.length){
       var tl=document.getElementById("t-list"), tH="";
       for(var a1=0;a1<C.tourney.length;a1++){
         var tr=C.tourney[a1], tg=(tr[0]||"").trim();
         var tc=/live|soon|open/i.test(tg)?' class="tag live"':' class="tag"';
-        tH+='<div class="card"><span'+tc+'>'+esc(tg)+'</span><h3<>'+esc(tr[1]||"")+'</h3<>><p<>'+esc(tr[2]||"")+'</p<>'+(tr[3]?'<p class="hi">'+esc(tr[3])+'</p<>':'')+'</div>';
+        tH+='<div class="card"><span'+tc+'>'+esc(tg)+'</span><h3>'+esc(tr[1]||"")+'</h3><p>'+esc(tr[2]||"")+'</p>'+(tr[3]?'<p class="hi">'+esc(tr[3])+'</p>':'')+'</div>';
       }
       if(tl) tl.innerHTML=tH;
     }
+
     if(C.rule && C.rule.length){
       var rl=document.getElementById("t-rules"), rH="";
       for(var a2=0;a2<C.rule.length;a2++){
@@ -149,10 +151,12 @@
       }
       if(rl) rl.innerHTML=rH;
     }
+
     setText("reg-title", C.reg_title);
     setText("reg-hi", C.reg_hi);
     setText("reg-text", C.reg_text);
     setText("reg-text-hi", C.reg_text_hi);
+
     var rbtn=document.getElementById("t-register");
     if(rbtn && C.register_url!==undefined){
       if(C.register_url){
@@ -164,12 +168,12 @@
       }
     }
   }
-  /* ==========================================================
-     LIVE DATA — tournaments from the API (D1), if configured
-     ========================================================== */
+
   var API_BASE = "";
+
   function renderApiTournaments(items){
     if(!items || !items.length) return;
+
     var gh="";
     for(var i=0;i<items.length;i++){
       var t=items[i];
@@ -177,31 +181,37 @@
       var cls = (t.status==="live"||t.status==="upcoming") ? ' class="tag live"' : ' class="tag"';
       var when = t.starts_at ? String(t.starts_at).replace("T"," ").slice(0,16) : "";
       var sub = [t.game, t.format, t.mode].filter(Boolean).join(" · ");
-      gh += '<div class="card"><span'+cls+'>'+esc(tag)+'</span><h3<>'+esc(t.title||"")+'</h3<>><p<>'+esc(sub)+(when?' — '+esc(when):'')+'</p<>><p class="hi">Slots: '+esc(t.slots!=null?t.slots:"")+'</p<></div>';
+      gh += '<div class="card"><span'+cls+'>'+esc(tag)+'</span><h3>'+esc(t.title||"")+'</h3>'
+          + '<p>'+esc(sub)+(when?' — '+esc(when):'')+'</p>'
+          + '<p class="hi">Slots: '+esc(t.slots!=null?t.slots:"")+'</p></div>';
     }
     var g=document.getElementById("tournaments-grid");
     if(g) g.innerHTML=gh;
+
     var th="";
     for(var k=0;k<items.length;k++){
       var u=items[k];
       var t2 = (u.status==="live") ? "LIVE" : (u.status==="completed" ? "Completed" : "Registration soon");
       var c2 = (u.status==="live"||u.status==="upcoming") ? ' class="tag live"' : ' class="tag"';
       var s2 = [u.game, u.format, u.mode].filter(Boolean).join(" · ");
-      th += '<div class="card"><span'+c2+'>'+esc(t2)+'</span><h3<>'+esc(u.title||"")+'</h3<>><p<>'+esc(s2)+'</p<></div>';
+      th += '<div class="card"><span'+c2+'>'+esc(t2)+'</span><h3>'+esc(u.title||"")+'</h3><p>'+esc(s2)+'</p></div>';
     }
     var tl=document.getElementById("t-list");
     if(tl) tl.innerHTML=th;
   }
+
   function loadApiTournaments(){
     if(!API_BASE || !window.fetch) return;
     fetch(API_BASE.replace(/\/$/,"")+"/api/tournaments",{cache:"no-store"})
       .then(function(r){ return r.ok?r.json():null; })
       .then(function(d){ if(d && d.items) renderApiTournaments(d.items); })
-      .catch(function(){ /* keep content.txt version */ });
+      .catch(function(){ });
   }
-  /* start with built-in defaults so nothing is ever empty */
+
   applyMedia(DEFAULTS);
+
   var LIST_KEYS={feature:1,game:1,tournament:1,row:1,sponsor:1,tourney:1,rule:1};
+
   if(window.fetch){
     fetch("content.txt?t="+Date.now(),{cache:"no-store"})
       .then(function(r){ return r.ok?r.text():""; })
@@ -234,7 +244,7 @@
       })
       .catch(function(){ loadApiTournaments(); });
   }
-  /* ---------- mobile menu ---------- */
+
   var burger=document.getElementById("burger"), menu=document.getElementById("menu");
   if(burger&&menu){
     burger.addEventListener("click",function(){
@@ -245,7 +255,7 @@
       if(e.target.tagName==="A"){menu.classList.remove("open");burger.setAttribute("aria-expanded","false");}
     });
   }
-  /* ---------- scroll reveal ---------- */
+
   var items=document.querySelectorAll(".reveal");
   document.documentElement.classList.add("anim");
   if("IntersectionObserver" in window){
@@ -253,16 +263,16 @@
       es.forEach(function(en){ if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);} });
     },{rootMargin:"0px 0px -8% 0px",threshold:.08});
     items.forEach(function(el){io.observe(el);});
-    /* safety net: never leave content hidden */
     setTimeout(function(){items.forEach(function(el){el.classList.add("in");});},2500);
   }else{
     items.forEach(function(el){el.classList.add("in");});
   }
-  /* ---------- low-poly wireframe globe ---------- */
+
   var cv=document.getElementById("bg");
   if(!cv||!cv.getContext) return;
   var ctx=cv.getContext("2d");
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   var t=(1+Math.sqrt(5))/2;
   var V=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
   var E=[];
@@ -272,6 +282,7 @@
       if(Math.abs(Math.sqrt(dx*dx+dy*dy+dz*dz)-2)<0.001) E.push([i,j]);
     }
   }
+
   var W=0,H=0,DPR=1,cx=0,cy=0,R=0,rotY=0,rotX=-0.42;
   function size(){
     DPR=Math.min(window.devicePixelRatio||1,2);
@@ -283,6 +294,7 @@
   }
   size();
   window.addEventListener("resize",size,{passive:true});
+
   function project(p){
     var cy1=Math.cos(rotY),sy1=Math.sin(rotY),cx1=Math.cos(rotX),sx1=Math.sin(rotX);
     var x=p[0]*cy1 - p[2]*sy1;
@@ -292,11 +304,13 @@
     var f=5.0, s=f/(f+z);
     return {x:cx+x*R*s, y:cy+y*R*s, z:z, s:s};
   }
+
   var last=0;
   function draw(now){
     var dt=Math.min((now-last)||16,60); last=now;
     if(!reduce) rotY+=dt*0.00019;
     ctx.clearRect(0,0,W,H);
+
     var pts=V.map(project);
     ctx.lineCap="round";
     for(var k=0;k<E.length;k++){
