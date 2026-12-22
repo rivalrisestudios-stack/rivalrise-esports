@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#07070a">
 <link rel="icon" href="https://i.ibb.co/Tq8yRzHH/1797682754937.png">
-<link rel="stylesheet" href="/style.css?v=3.0">
+<link rel="stylesheet" href="/style.css?v=3.1">
 <style>
   .adm label{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#9b958a;margin:14px 0 6px}
   .adm input,.adm select{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;
@@ -19,6 +19,11 @@
   .adm .list{margin-top:18px}
   .adm .item{border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13px}
   .adm .item b{color:#e8c559}
+  .adm .who{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;
+    font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:#8d8578}
+  .adm .who button{background:none;border:1px solid rgba(255,255,255,.16);border-radius:8px;color:#cfc9bd;
+    font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;padding:6px 10px}
+  .hide{display:none !important}
 </style>
 </head>
 <body>
@@ -43,17 +48,41 @@
 
 <main id="top">
   <div class="wrap adm">
-    <section class="hero" style="padding-bottom:10px">
-      <span class="eyebrow">Admin panel</span>
-      <h1 style="font-size:clamp(24px,7vw,40px)">Add tournament</h1>
-      <p class="sub">Fill the form and press Publish. The site updates itself.</p>
-      <p class="hi">फॉर्म भरें और Publish दबाएँ — साइट पर अपने आप आ जाएगा।</p>
-    </section>
 
-    <section>
-      <div class="card reveal">
+    <section id="loginBox">
+      <div class="hero" style="padding-bottom:10px">
+        <span class="eyebrow">Admin login</span>
+        <h1 style="font-size:clamp(24px,7vw,40px)">Sign in</h1>
+        <p class="sub">Only the RivalRise admin email can open this panel.</p>
+        <p class="hi">यह पैनल सिर्फ RivalRise के ईमेल से खुलेगा।</p>
+      </div>
+      <div class="card">
+        <label for="email">Admin email</label>
+        <input id="email" type="email" placeholder="admin@rivalrise.in" autocomplete="username">
+
         <label for="key">Admin key</label>
         <input id="key" type="password" placeholder="ADMIN_KEY" autocomplete="current-password">
+
+        <div class="cta" style="margin-top:18px">
+          <button class="btn primary" id="login" type="button">Sign in</button>
+        </div>
+        <div class="out" id="loginOut"></div>
+      </div>
+    </section>
+
+    <section id="panelBox" class="hide">
+      <div class="hero" style="padding-bottom:10px">
+        <span class="eyebrow">Admin panel</span>
+        <h1 style="font-size:clamp(24px,7vw,40px)">Add tournament</h1>
+        <p class="sub">Fill the form and press Publish. The site updates itself.</p>
+        <p class="hi">फॉर्म भरें और Publish दबाएँ — साइट पर अपने आप आ जाएगा।</p>
+      </div>
+
+      <div class="card">
+        <div class="who">
+          <span id="who">Signed in</span>
+          <button id="logout" type="button">Log out</button>
+        </div>
 
         <label for="title">Tournament name</label>
         <input id="title" type="text" placeholder="Monthly Free Contest — Season 01">
@@ -110,26 +139,29 @@
         <div class="out" id="out"></div>
       </div>
 
-      <div class="list reveal" id="list"></div>
+      <div class="list" id="list"></div>
     </section>
+
   </div>
 
   <footer>
     <div class="wrap">
       <div class="fmark">RIVALRISE STUDIOS</div>
-      <div class="stamp">v3.0 · build 2026-12-23</div>
+      <div class="stamp">v3.1 · build 2026-12-23</div>
     </div>
   </footer>
 </main>
 
+<script src="/app.js?v=3.1"></script>
 <script>
 (function(){
   "use strict";
   var API = "";
+  var ADMIN_EMAIL = "";
   var $ = function(id){ return document.getElementById(id); };
 
-  function out(msg, ok){
-    var o=$("out");
+  function say(el, msg, ok){
+    var o=$(el);
     o.textContent=msg;
     o.className="out "+(ok?"ok":"bad");
   }
@@ -137,13 +169,53 @@
   fetch("/content.txt?t="+Date.now(),{cache:"no-store"})
     .then(function(r){ return r.ok?r.text():""; })
     .then(function(txt){
-      var m=/(^|\n)\s*api_base\s*=\s*(\S+)/.exec(txt||"");
-      if(m) API=m[2].trim().replace(/\/$/,"");
-      var k=sessionStorage.getItem("rr_admin_key");
-      if(k) $("key").value=k;
-      loadList();
+      txt = txt || "";
+      var a=/(^|\n)\s*api_base\s*=\s*(\S+)/.exec(txt);
+      if(a) API=a[2].trim().replace(/\/$/,"");
+      var e=/(^|\n)\s*admin_email\s*=\s*(\S+)/.exec(txt);
+      if(e) ADMIN_EMAIL=e[2].trim().toLowerCase();
+      if(!ADMIN_EMAIL) ADMIN_EMAIL="xmonstergamingdevstudios@zohomail.in";
+      restore();
     })
-    .catch(function(){ loadList(); });
+    .catch(function(){ ADMIN_EMAIL="xmonstergamingdevstudios@zohomail.in"; restore(); });
+
+  function restore(){
+    var saved=sessionStorage.getItem("rr_admin_email");
+    var key=sessionStorage.getItem("rr_admin_key");
+    if(saved && key){ $("email").value=saved; $("key").value=key; open(); }
+    else { $("loginBox").classList.remove("hide"); $("panelBox").classList.add("hide"); }
+  }
+
+  function open(){
+    $("loginBox").classList.add("hide");
+    $("panelBox").classList.remove("hide");
+    $("who").textContent = sessionStorage.getItem("rr_admin_email") || "Signed in";
+    loadList();
+  }
+
+  $("login").addEventListener("click",function(){
+    var email=($("email").value||"").trim().toLowerCase();
+    var key=($("key").value||"").trim();
+    if(!email){ say("loginOut","Email is required.",false); return; }
+    if(!key){ say("loginOut","Admin key is required.",false); return; }
+    if(email!==ADMIN_EMAIL){
+      say("loginOut","This email is not allowed for admin.",false);
+      return;
+    }
+    sessionStorage.setItem("rr_admin_email",email);
+    sessionStorage.setItem("rr_admin_key",key);
+    say("loginOut","",true);
+    open();
+  });
+
+  $("logout").addEventListener("click",function(){
+    sessionStorage.removeItem("rr_admin_email");
+    sessionStorage.removeItem("rr_admin_key");
+    $("key").value="";
+    $("panelBox").classList.add("hide");
+    $("loginBox").classList.remove("hide");
+    say("loginOut","Logged out.",true);
+  });
 
   function loadList(){
     if(!API){ $("list").textContent="api_base not found in content.txt"; return; }
@@ -163,13 +235,11 @@
   $("reload").addEventListener("click",loadList);
 
   $("publish").addEventListener("click",function(){
-    var key=$("key").value.trim();
+    var key=sessionStorage.getItem("rr_admin_key")||"";
     var title=$("title").value.trim();
-    if(!key){ out("Admin key is required.",false); return; }
-    if(!title){ out("Tournament name is required.",false); return; }
-    if(!API){ out("api_base not found in content.txt",false); return; }
-
-    sessionStorage.setItem("rr_admin_key",key);
+    if(!key){ say("out","Please sign in again.",false); return; }
+    if(!title){ say("out","Tournament name is required.",false); return; }
+    if(!API){ say("out","api_base not found in content.txt",false); return; }
 
     var p=[
       "key="+encodeURIComponent(key),
@@ -182,15 +252,15 @@
       "starts="+encodeURIComponent($("starts").value)
     ].join("&");
 
-    out("Publishing…",true);
+    say("out","Publishing…",true);
 
     fetch(API+"/api/admin/add?"+p,{cache:"no-store"})
       .then(function(r){ return r.json(); })
       .then(function(d){
-        if(d && d.ok){ out("Added: "+d.added,true); $("title").value=""; loadList(); }
-        else { out("Error: "+JSON.stringify(d),false); }
+        if(d && d.ok){ say("out","Added: "+d.added,true); $("title").value=""; loadList(); }
+        else { say("out","Error: "+JSON.stringify(d),false); }
       })
-      .catch(function(e){ out("Network error: "+e,false); });
+      .catch(function(e){ say("out","Network error: "+e,false); });
   });
 })();
 </script>
