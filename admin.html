@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#07070a">
 <link rel="icon" href="https://i.ibb.co/Tq8yRzHH/1797682754937.png">
-<link rel="stylesheet" href="/style.css?v=3.1">
+<link rel="stylesheet" href="/style.css?v=3.2">
 <style>
   .adm label{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#9b958a;margin:14px 0 6px}
   .adm input,.adm select{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;
@@ -147,17 +147,16 @@
   <footer>
     <div class="wrap">
       <div class="fmark">RIVALRISE STUDIOS</div>
-      <div class="stamp">v3.1 · build 2026-12-23</div>
+      <div class="stamp">v3.2 · build 2026-12-23</div>
     </div>
   </footer>
 </main>
 
-<script src="/app.js?v=3.1"></script>
+<script src="/app.js?v=3.2"></script>
 <script>
 (function(){
   "use strict";
   var API = "";
-  var ADMIN_EMAIL = "";
   var $ = function(id){ return document.getElementById(id); };
 
   function say(el, msg, ok){
@@ -172,12 +171,9 @@
       txt = txt || "";
       var a=/(^|\n)\s*api_base\s*=\s*(\S+)/.exec(txt);
       if(a) API=a[2].trim().replace(/\/$/,"");
-      var e=/(^|\n)\s*admin_email\s*=\s*(\S+)/.exec(txt);
-      if(e) ADMIN_EMAIL=e[2].trim().toLowerCase();
-      if(!ADMIN_EMAIL) ADMIN_EMAIL="xmonstergamingdevstudios@zohomail.in";
       restore();
     })
-    .catch(function(){ ADMIN_EMAIL="xmonstergamingdevstudios@zohomail.in"; restore(); });
+    .catch(function(){ restore(); });
 
   function restore(){
     var saved=sessionStorage.getItem("rr_admin_email");
@@ -198,14 +194,23 @@
     var key=($("key").value||"").trim();
     if(!email){ say("loginOut","Email is required.",false); return; }
     if(!key){ say("loginOut","Admin key is required.",false); return; }
-    if(email!==ADMIN_EMAIL){
-      say("loginOut","This email is not allowed for admin.",false);
-      return;
-    }
-    sessionStorage.setItem("rr_admin_email",email);
-    sessionStorage.setItem("rr_admin_key",key);
-    say("loginOut","",true);
-    open();
+    if(!API){ say("loginOut","api_base not found in content.txt",false); return; }
+
+    say("loginOut","Checking…",true);
+
+    fetch(API+"/api/admin/login?email="+encodeURIComponent(email)+"&key="+encodeURIComponent(key),{cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d && d.ok){
+          sessionStorage.setItem("rr_admin_email",d.email||email);
+          sessionStorage.setItem("rr_admin_key",key);
+          say("loginOut","",true);
+          open();
+        } else {
+          say("loginOut",(d && d.error) ? d.error : "Sign in failed.",false);
+        }
+      })
+      .catch(function(e){ say("loginOut","Network error: "+e,false); });
   });
 
   $("logout").addEventListener("click",function(){
