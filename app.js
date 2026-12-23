@@ -181,8 +181,13 @@
       var cls = (t.status==="live"||t.status==="upcoming") ? ' class="tag live"' : ' class="tag"';
       var when = t.starts_at ? String(t.starts_at).replace("T"," ").slice(0,16) : "";
       var sub = [t.game, t.format, t.mode].filter(Boolean).join(" · ");
+      var extra = [];
+      if(t.prize) extra.push("Prize: "+t.prize);
+      if(t.entry_fee) extra.push("Entry: "+t.entry_fee);
+      if(t.map) extra.push("Map: "+t.map);
       gh += '<div class="card"><span'+cls+'>'+esc(tag)+'</span><h3>'+esc(t.title||"")+'</h3>'
           + '<p>'+esc(sub)+(when?' — '+esc(when):'')+'</p>'
+          + (extra.length?'<p>'+esc(extra.join(" · "))+'</p>':'')
           + '<p class="hi">Slots: '+esc(t.slots!=null?t.slots:"")+'</p></div>';
     }
     var g=document.getElementById("tournaments-grid");
@@ -194,7 +199,8 @@
       var t2 = (u.status==="live") ? "LIVE" : (u.status==="completed" ? "Completed" : "Registration soon");
       var c2 = (u.status==="live"||u.status==="upcoming") ? ' class="tag live"' : ' class="tag"';
       var s2 = [u.game, u.format, u.mode].filter(Boolean).join(" · ");
-      th += '<div class="card"><span'+c2+'>'+esc(t2)+'</span><h3>'+esc(u.title||"")+'</h3><p>'+esc(s2)+'</p></div>';
+      th += '<div class="card"><span'+c2+'>'+esc(t2)+'</span><h3>'+esc(u.title||"")+'</h3><p>'+esc(s2)+'</p>'
+          + (u.prize?'<p class="hi">Prize: '+esc(u.prize)+'</p>':'')+'</div>';
     }
     var tl=document.getElementById("t-list");
     if(tl) tl.innerHTML=th;
@@ -206,6 +212,73 @@
       .then(function(r){ return r.ok?r.json():null; })
       .then(function(d){ if(d && d.items) renderApiTournaments(d.items); })
       .catch(function(){ });
+  }
+
+  function applySettings(S){
+    if(!S) return;
+
+    if(S.theme){
+      document.documentElement.style.setProperty("--gold", S.theme);
+      document.documentElement.style.setProperty("--line", hexA(S.theme, .18));
+    }
+
+    if(S.hero1 || S.hero2 || S.hero3){
+      setHTML("hero-title", esc(S.hero1||"Compete")+"<br><em>"+esc(S.hero2||"Rise")+"</em><br>"+esc(S.hero3||"Conquer"));
+    }
+    setText("hero-sub", S.hero_sub);
+
+    if(S.ticker){
+      var t=esc(S.ticker)+" &nbsp;•&nbsp; ";
+      var t1=document.getElementById("ticker-1"), t2=document.getElementById("ticker-2");
+      if(t1) t1.innerHTML=t; if(t2) t2.innerHTML=t;
+    }
+
+    applyMedia({ logo: S.logo || DEFAULTS.logo, banner: (S.banner!==undefined ? S.banner : DEFAULTS.banner) });
+
+    var map={ show_status:"status", show_games:"games", show_tournaments:"tournaments",
+              show_board:"board", show_watch:"watch", show_sponsors:"sponsors" };
+    Object.keys(map).forEach(function(k){
+      if(S[k]===undefined) return;
+      var el=document.getElementById(map[k]);
+      if(!el) return;
+      el.style.display = (String(S[k])==="1") ? "" : "none";
+    });
+  }
+
+  function hexA(hex, a){
+    var h=String(hex).replace("#","");
+    if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var r=parseInt(h.substr(0,2),16), g=parseInt(h.substr(2,2),16), b=parseInt(h.substr(4,2),16);
+    return "rgba("+r+","+g+","+b+","+a+")";
+  }
+
+  function renderApiGames(items){
+    if(!items || !items.length) return;
+    var g=document.getElementById("games-grid");
+    if(!g) return;
+    var h="";
+    for(var i=0;i<items.length;i++){
+      var name=items[i].name||"";
+      var badge=name.replace(/[^A-Za-z0-9]/g,"").slice(0,2).toUpperCase() || "+";
+      h+='<div class="card"><span class="em">'+esc(badge)+'</span><div><h3>'+esc(name)+'</h3><p>Tournaments added from the admin panel</p></div></div>';
+    }
+    g.innerHTML=h;
+  }
+
+  function loadApiGames(){
+    if(!API_BASE || !window.fetch) return;
+    fetch(API_BASE.replace(/\/$/,"")+"/api/games",{cache:"no-store"})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(d){ if(d && d.items && d.items.length) renderApiGames(d.items); })
+      .catch(function(){});
+  }
+
+  function loadSiteSettings(){
+    if(!API_BASE || !window.fetch) return;
+    fetch(API_BASE.replace(/\/$/,"")+"/api/settings",{cache:"no-store"})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(d){ if(d && d.items) applySettings(d.items); })
+      .catch(function(){});
   }
 
   applyMedia(DEFAULTS);
@@ -240,9 +313,11 @@
           if(C.api_base) API_BASE=C.api_base;
           renderContent(C);
           loadApiTournaments();
+          loadSiteSettings();
+          loadApiGames();
         }
       })
-      .catch(function(){ loadApiTournaments(); });
+      .catch(function(){ loadApiTournaments(); loadSiteSettings(); loadApiGames(); });
   }
 
   var burger=document.getElementById("burger"), menu=document.getElementById("menu");
