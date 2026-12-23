@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#07070a">
 <link rel="icon" href="https://i.ibb.co/Tq8yRzHH/1797682754937.png">
-<link rel="stylesheet" href="/style.css?v=3.2">
+<link rel="stylesheet" href="/style.css?v=3.3">
 <style>
   .adm label{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#9b958a;margin:14px 0 6px}
   .adm input,.adm select{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;
@@ -90,30 +90,33 @@
         <div class="row2">
           <div>
             <label for="game">Game</label>
-            <select id="game">
+            <input id="game" type="text" list="gameList" placeholder="कोई भी गेम लिखें">
+            <datalist id="gameList">
               <option>BGMI</option>
               <option>Free Fire MAX</option>
               <option>ScarFall 2.0</option>
-            </select>
+            </datalist>
           </div>
           <div>
             <label for="format">Format</label>
-            <select id="format">
+            <input id="format" type="text" list="formatList" placeholder="कोई भी फॉर्मेट">
+            <datalist id="formatList">
               <option>BR</option>
               <option>TDM</option>
-            </select>
+            </datalist>
           </div>
         </div>
 
         <div class="row2">
           <div>
             <label for="mode">Mode</label>
-            <select id="mode">
+            <input id="mode" type="text" list="modeList" placeholder="कोई भी मोड">
+            <datalist id="modeList">
               <option>Squad</option>
               <option>Duo</option>
               <option>Solo</option>
               <option>4v4</option>
-            </select>
+            </datalist>
           </div>
           <div>
             <label for="slots">Slots</label>
@@ -125,11 +128,12 @@
         <input id="starts" type="datetime-local">
 
         <label for="status">Status</label>
-        <select id="status">
-          <option value="upcoming">Upcoming</option>
-          <option value="live">Live</option>
-          <option value="completed">Completed</option>
-        </select>
+        <input id="status" type="text" list="statusList" value="upcoming" placeholder="upcoming / live / completed">
+        <datalist id="statusList">
+          <option>upcoming</option>
+          <option>live</option>
+          <option>completed</option>
+        </datalist>
 
         <div class="cta" style="margin-top:18px">
           <button class="btn primary" id="publish" type="button">Publish</button>
@@ -147,12 +151,12 @@
   <footer>
     <div class="wrap">
       <div class="fmark">RIVALRISE STUDIOS</div>
-      <div class="stamp">v3.2 · build 2026-12-23</div>
+      <div class="stamp">v3.3 · build 2026-12-23</div>
     </div>
   </footer>
 </main>
 
-<script src="/app.js?v=3.2"></script>
+<script src="/app.js?v=3.3"></script>
 <script>
 (function(){
   "use strict";
