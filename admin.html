@@ -7,22 +7,30 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#07070a">
 <link rel="icon" href="https://i.ibb.co/Tq8yRzHH/1797682754937.png">
-<link rel="stylesheet" href="/style.css?v=3.3">
+<link rel="stylesheet" href="/style.css?v=4.0">
 <style>
   .adm label{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#9b958a;margin:14px 0 6px}
-  .adm input,.adm select{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;
-    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f4f1e8;font-size:14px}
-  .adm input:focus,.adm select:focus{outline:none;border-color:rgba(232,197,89,.6)}
+  .adm input,.adm select,.adm textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f4f1e8;font-size:14px;font-family:inherit}
+  .adm textarea{min-height:90px;resize:vertical}
+  .adm input:focus,.adm select:focus,.adm textarea:focus{outline:none;border-color:rgba(232,197,89,.6)}
   .adm .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .adm .out{margin-top:14px;font-size:12.5px;color:#cdc7ba;word-break:break-word;white-space:pre-wrap}
   .adm .ok{color:#8ee08e}.adm .bad{color:#ff8a8a}
-  .adm .list{margin-top:18px}
-  .adm .item{border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13px}
+  .adm .list{margin-top:14px}
+  .adm .item{border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px}
   .adm .item b{color:#e8c559}
+  .adm .item .x{background:none;border:1px solid rgba(255,120,120,.4);color:#ff9a9a;border-radius:8px;
+    font-size:10.5px;letter-spacing:1px;text-transform:uppercase;padding:5px 9px}
   .adm .who{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;
     font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:#8d8578}
   .adm .who button{background:none;border:1px solid rgba(255,255,255,.16);border-radius:8px;color:#cfc9bd;
     font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;padding:6px 10px}
+  .adm h2{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#e8c559;margin:26px 0 4px}
+  .adm .hint{font-size:11.5px;color:#8d8578;margin:2px 0 8px}
+  .adm .chk{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:#cdc7ba}
+  .adm .chk input{width:auto;min-height:auto}
   .hide{display:none !important}
 </style>
 </head>
@@ -73,9 +81,9 @@
     <section id="panelBox" class="hide">
       <div class="hero" style="padding-bottom:10px">
         <span class="eyebrow">Admin panel</span>
-        <h1 style="font-size:clamp(24px,7vw,40px)">Add tournament</h1>
-        <p class="sub">Fill the form and press Publish. The site updates itself.</p>
-        <p class="hi">फॉर्म भरें और Publish दबाएँ — साइट पर अपने आप आ जाएगा।</p>
+        <h1 style="font-size:clamp(24px,7vw,40px)">Control room</h1>
+        <p class="sub">Everything below is yours to change — no code needed.</p>
+        <p class="hi">नीचे सब कुछ आप बदल सकते हैं — कोड छेड़ने की ज़रूरत नहीं।</p>
       </div>
 
       <div class="card">
@@ -84,6 +92,9 @@
           <button id="logout" type="button">Log out</button>
         </div>
 
+        <h2>1. Tournament</h2>
+        <p class="hint">नया टूर्नामेंट बनाएँ। जो खाली छोड़ेंगे वह साइट पर नहीं दिखेगा।</p>
+
         <label for="title">Tournament name</label>
         <input id="title" type="text" placeholder="Monthly Free Contest — Season 01">
 
@@ -91,40 +102,75 @@
           <div>
             <label for="game">Game</label>
             <input id="game" type="text" list="gameList" placeholder="कोई भी गेम लिखें">
-            <datalist id="gameList">
-              <option>BGMI</option>
-              <option>Free Fire MAX</option>
-              <option>ScarFall 2.0</option>
-            </datalist>
+            <datalist id="gameList"></datalist>
           </div>
           <div>
             <label for="format">Format</label>
-            <input id="format" type="text" list="formatList" placeholder="कोई भी फॉर्मेट">
-            <datalist id="formatList">
-              <option>BR</option>
-              <option>TDM</option>
-            </datalist>
+            <input id="format" type="text" list="formatList" placeholder="BR / TDM">
+            <datalist id="formatList"></datalist>
           </div>
         </div>
 
         <div class="row2">
           <div>
             <label for="mode">Mode</label>
-            <input id="mode" type="text" list="modeList" placeholder="कोई भी मोड">
-            <datalist id="modeList">
-              <option>Squad</option>
-              <option>Duo</option>
-              <option>Solo</option>
-              <option>4v4</option>
-            </datalist>
+            <input id="mode" type="text" list="modeList" placeholder="Solo / Duo / Squad">
+            <datalist id="modeList"></datalist>
           </div>
+          <div>
+            <label for="team_size">Team size</label>
+            <input id="team_size" type="number" value="4" min="1" max="10">
+          </div>
+        </div>
+
+        <div class="row2">
           <div>
             <label for="slots">Slots</label>
             <input id="slots" type="number" value="100" min="2" max="1000">
           </div>
+          <div>
+            <label for="rounds">Rounds</label>
+            <input id="rounds" type="number" value="1" min="1" max="20">
+          </div>
         </div>
 
-        <label for="starts">Start date &amp; time</label>
+        <div class="row2">
+          <div>
+            <label for="prize">Prize</label>
+            <input id="prize" type="text" placeholder="₹1,000 · Top 3">
+          </div>
+          <div>
+            <label for="entry_fee">Entry fee</label>
+            <input id="entry_fee" type="text" placeholder="Free / ₹50">
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label for="kill_points">Kill points</label>
+            <input id="kill_points" type="number" value="1" min="0" max="10">
+          </div>
+          <div>
+            <label for="map">Map</label>
+            <input id="map" type="text" placeholder="Erangel / Bermuda">
+          </div>
+        </div>
+
+        <label for="placement_points">Placement points</label>
+        <input id="placement_points" type="text" placeholder="1st=10, 2nd=8, 3rd=6">
+
+        <div class="row2">
+          <div>
+            <label for="reg_opens">Registration opens</label>
+            <input id="reg_opens" type="datetime-local">
+          </div>
+          <div>
+            <label for="reg_closes">Registration closes</label>
+            <input id="reg_closes" type="datetime-local">
+          </div>
+        </div>
+
+        <label for="starts">Match date &amp; time</label>
         <input id="starts" type="datetime-local">
 
         <label for="status">Status</label>
@@ -135,15 +181,89 @@
           <option>completed</option>
         </datalist>
 
+        <label for="banner">Banner image link</label>
+        <input id="banner" type="text" placeholder="https://...">
+
+        <label for="rules">Rules</label>
+        <textarea id="rules" placeholder="हर नियम नई लाइन में लिखें"></textarea>
+
         <div class="cta" style="margin-top:18px">
           <button class="btn primary" id="publish" type="button">Publish</button>
           <button class="btn ghost" id="reload" type="button">Refresh list</button>
         </div>
-
         <div class="out" id="out"></div>
       </div>
 
-      <div class="list" id="list"></div>
+      <div class="card" style="margin-top:12px">
+        <h2>2. Tournaments</h2>
+        <p class="hint">जो बन चुके हैं। गलत हो तो हटा दें।</p>
+        <div class="list" id="list"></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>3. Game / Format / Mode lists</h2>
+        <p class="hint">यहाँ जो जोड़ेंगे, वही सुझाव में दिखेगा — जितने चाहें जोड़ें।</p>
+
+        <label for="listType">Which list</label>
+        <select id="listType">
+          <option value="games">Games</option>
+          <option value="formats">Formats</option>
+          <option value="modes">Modes</option>
+        </select>
+
+        <label for="listName">New name</label>
+        <input id="listName" type="text" placeholder="जैसे Valorant">
+
+        <div class="cta" style="margin-top:14px">
+          <button class="btn primary" id="listAdd" type="button">Add</button>
+          <button class="btn ghost" id="listReload" type="button">Refresh</button>
+        </div>
+        <div class="out" id="listOut"></div>
+        <div class="list" id="listItems"></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>4. Site settings</h2>
+        <p class="hint">होम पेज का टेक्स्ट, रंग और कौन सा हिस्सा दिखेगा।</p>
+
+        <label for="s_hero1">Hero line 1</label>
+        <input id="s_hero1" type="text">
+
+        <label for="s_hero2">Hero line 2</label>
+        <input id="s_hero2" type="text">
+
+        <label for="s_hero3">Hero line 3</label>
+        <input id="s_hero3" type="text">
+
+        <label for="s_hero_sub">Hero sub line</label>
+        <input id="s_hero_sub" type="text">
+
+        <label for="s_ticker">Ticker text</label>
+        <input id="s_ticker" type="text">
+
+        <label for="s_banner">Home banner link</label>
+        <input id="s_banner" type="text" placeholder="https://...">
+
+        <label for="s_logo">Logo link</label>
+        <input id="s_logo" type="text" placeholder="https://...">
+
+        <label for="s_theme">Accent colour</label>
+        <input id="s_theme" type="color" value="#e8c559">
+
+        <div class="chk"><input id="s_show_status" type="checkbox"><span>Show Coming Soon section</span></div>
+        <div class="chk"><input id="s_show_games" type="checkbox"><span>Show Games section</span></div>
+        <div class="chk"><input id="s_show_tournaments" type="checkbox"><span>Show Tournaments section</span></div>
+        <div class="chk"><input id="s_show_board" type="checkbox"><span>Show Leaderboard section</span></div>
+        <div class="chk"><input id="s_show_watch" type="checkbox"><span>Show Watch Live section</span></div>
+        <div class="chk"><input id="s_show_sponsors" type="checkbox"><span>Show Sponsors section</span></div>
+
+        <div class="cta" style="margin-top:18px">
+          <button class="btn primary" id="saveSettings" type="button">Save settings</button>
+          <button class="btn ghost" id="loadSettings" type="button">Reload</button>
+        </div>
+        <div class="out" id="setOut"></div>
+      </div>
+
     </section>
 
   </div>
@@ -151,29 +271,27 @@
   <footer>
     <div class="wrap">
       <div class="fmark">RIVALRISE STUDIOS</div>
-      <div class="stamp">v3.3 · build 2026-12-23</div>
+      <div class="stamp">v4.0 · build 2026-12-23</div>
     </div>
   </footer>
 </main>
 
-<script src="/app.js?v=3.3"></script>
+<script src="/app.js?v=4.0"></script>
 <script>
 (function(){
   "use strict";
   var API = "";
   var $ = function(id){ return document.getElementById(id); };
+  var key = function(){ return sessionStorage.getItem("rr_admin_key") || ""; };
 
   function say(el, msg, ok){
-    var o=$(el);
-    o.textContent=msg;
-    o.className="out "+(ok?"ok":"bad");
+    var o=$(el); o.textContent=msg; o.className="out "+(ok?"ok":"bad");
   }
 
   fetch("/content.txt?t="+Date.now(),{cache:"no-store"})
     .then(function(r){ return r.ok?r.text():""; })
     .then(function(txt){
-      txt = txt || "";
-      var a=/(^|\n)\s*api_base\s*=\s*(\S+)/.exec(txt);
+      var a=/(^|\n)\s*api_base\s*=\s*(\S+)/.exec(txt||"");
       if(a) API=a[2].trim().replace(/\/$/,"");
       restore();
     })
@@ -181,8 +299,7 @@
 
   function restore(){
     var saved=sessionStorage.getItem("rr_admin_email");
-    var key=sessionStorage.getItem("rr_admin_key");
-    if(saved && key){ $("email").value=saved; $("key").value=key; open(); }
+    if(saved && key()){ $("email").value=saved; $("key").value=key(); open(); }
     else { $("loginBox").classList.remove("hide"); $("panelBox").classList.add("hide"); }
   }
 
@@ -190,29 +307,24 @@
     $("loginBox").classList.add("hide");
     $("panelBox").classList.remove("hide");
     $("who").textContent = sessionStorage.getItem("rr_admin_email") || "Signed in";
-    loadList();
+    loadList(); loadDatalists(); loadSettings(); loadListItems();
   }
 
   $("login").addEventListener("click",function(){
     var email=($("email").value||"").trim().toLowerCase();
-    var key=($("key").value||"").trim();
+    var k=($("key").value||"").trim();
     if(!email){ say("loginOut","Email is required.",false); return; }
-    if(!key){ say("loginOut","Admin key is required.",false); return; }
+    if(!k){ say("loginOut","Admin key is required.",false); return; }
     if(!API){ say("loginOut","api_base not found in content.txt",false); return; }
-
     say("loginOut","Checking…",true);
-
-    fetch(API+"/api/admin/login?email="+encodeURIComponent(email)+"&key="+encodeURIComponent(key),{cache:"no-store"})
+    fetch(API+"/api/admin/login?email="+encodeURIComponent(email)+"&key="+encodeURIComponent(k),{cache:"no-store"})
       .then(function(r){ return r.json(); })
       .then(function(d){
         if(d && d.ok){
           sessionStorage.setItem("rr_admin_email",d.email||email);
-          sessionStorage.setItem("rr_admin_key",key);
-          say("loginOut","",true);
-          open();
-        } else {
-          say("loginOut",(d && d.error) ? d.error : "Sign in failed.",false);
-        }
+          sessionStorage.setItem("rr_admin_key",k);
+          say("loginOut","",true); open();
+        } else { say("loginOut",(d && d.error)||"Sign in failed.",false); }
       })
       .catch(function(e){ say("loginOut","Network error: "+e,false); });
   });
@@ -227,49 +339,153 @@
   });
 
   function loadList(){
-    if(!API){ $("list").textContent="api_base not found in content.txt"; return; }
+    if(!API){ $("list").textContent="api_base not found"; return; }
     fetch(API+"/api/tournaments",{cache:"no-store"})
       .then(function(r){ return r.json(); })
       .then(function(d){
         var h="";
         (d.items||[]).forEach(function(t){
-          h+='<div class="item"><b>'+t.id+'</b> · '+t.game+' · '+t.title+
-             ' <span style="color:#8d8578">('+t.format+' '+t.mode+', '+t.status+', '+t.slots+' slots)</span></div>';
+          h+='<div class="item"><span><b>'+t.id+'</b> · '+esc(t.game)+' · '+esc(t.title)+
+             ' <span style="color:#8d8578">('+esc(t.format)+' '+esc(t.mode)+', '+esc(t.status)+', '+t.slots+' slots)</span></span>'+
+             '<button class="x" data-id="'+t.id+'">Delete</button></div>';
         });
         $("list").innerHTML=h || '<div class="item">No tournaments yet.</div>';
+        var btns=$("list").querySelectorAll("button.x");
+        for(var i=0;i<btns.length;i++){
+          btns[i].addEventListener("click",function(){
+            var id=this.getAttribute("data-id");
+            if(!confirm("Delete tournament #"+id+" ?")) return;
+            fetch(API+"/api/admin/delete?key="+encodeURIComponent(key())+"&id="+id,{cache:"no-store"})
+              .then(function(r){ return r.json(); })
+              .then(function(d){
+                if(d && d.ok){ say("out","Deleted #"+id,true); loadList(); }
+                else { say("out","Error: "+JSON.stringify(d),false); }
+              });
+          });
+        }
       })
       .catch(function(){ $("list").textContent="Could not load list."; });
   }
-
   $("reload").addEventListener("click",loadList);
 
-  $("publish").addEventListener("click",function(){
-    var key=sessionStorage.getItem("rr_admin_key")||"";
-    var title=$("title").value.trim();
-    if(!key){ say("out","Please sign in again.",false); return; }
-    if(!title){ say("out","Tournament name is required.",false); return; }
-    if(!API){ say("out","api_base not found in content.txt",false); return; }
+  function esc(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
-    var p=[
-      "key="+encodeURIComponent(key),
-      "title="+encodeURIComponent(title),
-      "game="+encodeURIComponent($("game").value),
-      "format="+encodeURIComponent($("format").value),
-      "mode="+encodeURIComponent($("mode").value),
-      "slots="+encodeURIComponent($("slots").value),
-      "status="+encodeURIComponent($("status").value),
-      "starts="+encodeURIComponent($("starts").value)
-    ].join("&");
+  $("publish").addEventListener("click",function(){
+    var title=$("title").value.trim();
+    if(!key()){ say("out","Please sign in again.",false); return; }
+    if(!title){ say("out","Tournament name is required.",false); return; }
+
+    var ids=["game","format","mode","team_size","slots","rounds","prize","entry_fee","kill_points",
+             "map","placement_points","reg_opens","reg_closes","starts","status","banner","rules"];
+    var p=["key="+encodeURIComponent(key()),"title="+encodeURIComponent(title)];
+    ids.forEach(function(id){
+      var v=$(id).value;
+      if(v!=="") p.push(id+"="+encodeURIComponent(v));
+    });
 
     say("out","Publishing…",true);
-
-    fetch(API+"/api/admin/add?"+p,{cache:"no-store"})
+    fetch(API+"/api/admin/add?"+p.join("&"),{cache:"no-store"})
       .then(function(r){ return r.json(); })
       .then(function(d){
         if(d && d.ok){ say("out","Added: "+d.added,true); $("title").value=""; loadList(); }
         else { say("out","Error: "+JSON.stringify(d),false); }
       })
       .catch(function(e){ say("out","Network error: "+e,false); });
+  });
+
+  function fillDatalist(id, items){
+    var dl=$(id); if(!dl) return;
+    var h="";
+    (items||[]).forEach(function(it){ h+='<option>'+esc(it.name)+'</option>'; });
+    dl.innerHTML=h;
+  }
+  function loadDatalists(){
+    if(!API) return;
+    ["games","formats","modes"].forEach(function(list){
+      fetch(API+"/api/"+list,{cache:"no-store"})
+        .then(function(r){ return r.json(); })
+        .then(function(d){ fillDatalist(list.slice(0,-1)+"List", d.items); })
+        .catch(function(){});
+    });
+  }
+
+  function loadListItems(){
+    if(!API) return;
+    var type=$("listType").value;
+    fetch(API+"/api/"+type,{cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var h="";
+        (d.items||[]).forEach(function(it){
+          h+='<div class="item"><span>'+esc(it.name)+'</span>'+
+             '<button class="x" data-name="'+esc(it.name)+'">Remove</button></div>';
+        });
+        $("listItems").innerHTML=h || '<div class="item">खाली है</div>';
+        var btns=$("listItems").querySelectorAll("button.x");
+        for(var i=0;i<btns.length;i++){
+          btns[i].addEventListener("click",function(){
+            var name=this.getAttribute("data-name");
+            fetch(API+"/api/admin/list-delete?key="+encodeURIComponent(key())+"&list="+type+"&name="+encodeURIComponent(name),{cache:"no-store"})
+              .then(function(r){ return r.json(); })
+              .then(function(d){
+                if(d && d.ok){ say("listOut","Removed: "+name,true); loadListItems(); loadDatalists(); }
+                else { say("listOut","Error: "+JSON.stringify(d),false); }
+              });
+          });
+        }
+      })
+      .catch(function(){ $("listItems").textContent="Could not load."; });
+  }
+  $("listType").addEventListener("change",loadListItems);
+  $("listReload").addEventListener("click",loadListItems);
+
+  $("listAdd").addEventListener("click",function(){
+    var type=$("listType").value, name=$("listName").value.trim();
+    if(!name){ say("listOut","Name is required.",false); return; }
+    fetch(API+"/api/admin/list-add?key="+encodeURIComponent(key())+"&list="+type+"&name="+encodeURIComponent(name),{cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d && d.ok){ say("listOut","Added: "+name,true); $("listName").value=""; loadListItems(); loadDatalists(); }
+        else { say("listOut","Error: "+JSON.stringify(d),false); }
+      })
+      .catch(function(e){ say("listOut","Network error: "+e,false); });
+  });
+
+  var TEXT_KEYS=["hero1","hero2","hero3","hero_sub","ticker","banner","logo","theme"];
+  var BOOL_KEYS=["show_status","show_games","show_tournaments","show_board","show_watch","show_sponsors"];
+
+  function loadSettings(){
+    if(!API) return;
+    fetch(API+"/api/settings",{cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var s=d.items||{};
+        TEXT_KEYS.forEach(function(k){ if($("s_"+k)) $("s_"+k).value = s[k]==null ? "" : s[k]; });
+        BOOL_KEYS.forEach(function(k){ if($("s_"+k)) $("s_"+k).checked = s[k]==="1"; });
+      })
+      .catch(function(){ say("setOut","Could not load settings.",false); });
+  }
+  $("loadSettings").addEventListener("click",loadSettings);
+
+  $("saveSettings").addEventListener("click",function(){
+    var pairs=[];
+    TEXT_KEYS.forEach(function(k){ if($("s_"+k)) pairs.push([k, $("s_"+k).value]); });
+    BOOL_KEYS.forEach(function(k){ if($("s_"+k)) pairs.push([k, $("s_"+k).checked ? "1" : "0"]); });
+
+    var i=0;
+    function next(){
+      if(i>=pairs.length){ say("setOut","Saved all settings.",true); return; }
+      var k=pairs[i][0], v=pairs[i][1]; i++;
+      fetch(API+"/api/admin/setting?key="+encodeURIComponent(key())+"&name="+encodeURIComponent(k)+"&value="+encodeURIComponent(v),{cache:"no-store"})
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if(d && d.ok) next();
+          else { say("setOut","Error on "+k+": "+JSON.stringify(d),false); }
+        })
+        .catch(function(e){ say("setOut","Network error: "+e,false); });
+    }
+    say("setOut","Saving…",true);
+    next();
   });
 })();
 </script>
